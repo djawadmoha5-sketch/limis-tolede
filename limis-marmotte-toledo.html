@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limis Marmotte — Tolède</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu-nuit: #0a0f2e;
+    --bleu-roi: #1a3a8f;
+    --bleu-ciel: #2d7dd2;
+    --bleu-azur: #48cae4;
+    --or: #f4c542;
+    --or-clair: #ffe08a;
+    --blanc: #f0eee8;
+    --rouge-tolede: #c1121f;
+    --turquoise: #06d6a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bleu-nuit);
+    color: var(--blanc);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSEUR CUSTOM */
+  .cursor {
+    width: 20px; height: 20px;
+    border: 2px solid var(--or);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s, background 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--bleu-azur);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { background: rgba(244,197,66,0.15); }
+
+  /* WATERMARK BACKGROUND */
+  .watermark-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    opacity: 0.07;
+  }
+  .watermark-bg span {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(12px, 1.8vw, 22px);
+    font-weight: 700;
+    color: var(--bleu-azur);
+    padding: 18px 10px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    animation: pulse-wm 4s ease-in-out infinite;
+  }
+  .watermark-bg span:nth-child(4n+1) { color: var(--bleu-azur); animation-delay: 0s; }
+  .watermark-bg span:nth-child(4n+2) { color: var(--or); animation-delay: 1s; }
+  .watermark-bg span:nth-child(4n+3) { color: var(--turquoise); animation-delay: 2s; }
+  .watermark-bg span:nth-child(4n+4) { color: #ff6b9d; animation-delay: 3s; }
+  @keyframes pulse-wm {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(10,15,46,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(72,202,228,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--or);
+    text-shadow: 0 0 20px rgba(244,197,66,0.5);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--bleu-azur); }
+  .nav-links { display: flex; gap: 35px; list-style: none; }
+  .nav-links a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--bleu-azur);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--bleu-azur); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(26,58,143,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(6,214,160,0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(244,197,66,0.15) 0%, transparent 50%),
+      linear-gradient(180deg, var(--bleu-nuit) 0%, #071330 100%);
+  }
+  .hero-bg img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    mix-blend-mode: luminosity;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(72,202,228,0.15);
+    border: 1px solid rgba(72,202,228,0.4);
+    color: var(--bleu-azur);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    animation: fadeInDown 1s ease;
+  }
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(3rem, 9vw, 9rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--blanc);
+    text-shadow: 0 0 60px rgba(72,202,228,0.4), 0 0 120px rgba(26,58,143,0.6);
+    animation: fadeInUp 1.2s ease;
+    letter-spacing: -2px;
+  }
+  .hero-title .gold { color: var(--or); text-shadow: 0 0 40px rgba(244,197,66,0.6); }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.8rem);
+    color: rgba(240,238,232,0.7);
+    margin-top: 20px;
+    animation: fadeInUp 1.4s ease;
+    letter-spacing: 1px;
+  }
+  .hero-friends {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+    animation: fadeInUp 1.6s ease;
+  }
+  .friend-badge {
+    background: linear-gradient(135deg, rgba(26,58,143,0.6), rgba(72,202,228,0.2));
+    border: 1px solid rgba(72,202,228,0.5);
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--or-clair);
+    text-shadow: 0 0 10px rgba(244,197,66,0.4);
+    transition: all 0.3s;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .friend-badge:hover {
+    background: rgba(72,202,228,0.3);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(72,202,228,0.4);
+    color: #fff;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll span { font-size: 0.7rem; letter-spacing: 3px; color: var(--bleu-azur); }
+  .hero-scroll .arrow { width: 2px; height: 40px; background: linear-gradient(to bottom, var(--bleu-azur), transparent); }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+  /* FLOATING PARTICLES */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: float-p linear infinite;
+    opacity: 0;
+  }
+  @keyframes float-p {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* SECTIONS GÉNÉRALES */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+  .section-tag {
+    display: inline-block;
+    color: var(--bleu-azur);
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--blanc);
+    text-shadow: 0 0 30px rgba(72,202,228,0.3);
+  }
+  .section-title .accent { color: var(--or); }
+  .section-divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--bleu-azur), var(--or));
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  /* HISTOIRE */
+  #histoire {
+    padding: 120px 50px;
+    background: linear-gradient(180deg, var(--bleu-nuit) 0%, #081228 50%, var(--bleu-nuit) 100%);
+  }
+  .histoire-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .histoire-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(240,238,232,0.85);
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+  .histoire-text p strong { color: var(--or); }
+  .histoire-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 40px;
+  }
+  .stat-box {
+    background: linear-gradient(135deg, rgba(26,58,143,0.4), rgba(72,202,228,0.1));
+    border: 1px solid rgba(72,202,228,0.25);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stat-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--bleu-azur);
+    box-shadow: 0 10px 40px rgba(72,202,228,0.2);
+  }
+  .stat-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.2rem;
+    color: var(--or);
+    font-weight: 700;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--bleu-azur); letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; }
+  .histoire-image-wrap {
+    position: relative;
+  }
+  .histoire-image-wrap img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border: 2px solid rgba(72,202,228,0.2);
+    transition: transform 0.4s;
+  }
+  .histoire-image-wrap:hover img { transform: scale(1.02); }
+  .histoire-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border: 1px solid rgba(244,197,66,0.2);
+    border-radius: 26px;
+    z-index: -1;
+  }
+
+  /* GALERIE */
+  #galerie {
+    padding: 120px 50px;
+    background: linear-gradient(180deg, #081228, #050e22);
+  }
+  .galerie-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 280px);
+    gap: 20px;
+  }
+  .galerie-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .galerie-item:first-child { grid-row: span 2; }
+  .galerie-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s, filter 0.5s;
+    filter: saturate(0.8) brightness(0.85);
+  }
+  .galerie-item:hover img { transform: scale(1.08); filter: saturate(1.2) brightness(1); }
+  .galerie-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,15,46,0.9) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .galerie-item:hover .galerie-overlay { opacity: 1; }
+  .galerie-overlay h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--or);
+  }
+  .galerie-overlay p { font-size: 0.8rem; color: rgba(240,238,232,0.7); margin-top: 6px; }
+
+  /* MONUMENTS */
+  #monuments {
+    padding: 120px 50px;
+    background: var(--bleu-nuit);
+  }
+  .monuments-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+  .monument-card {
+    background: linear-gradient(160deg, rgba(26,58,143,0.3) 0%, rgba(10,15,46,0.8) 100%);
+    border: 1px solid rgba(72,202,228,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s;
+    position: relative;
+  }
+  .monument-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(72,202,228,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .monument-card:hover { transform: translateY(-10px); border-color: var(--bleu-azur); box-shadow: 0 20px 60px rgba(72,202,228,0.2); }
+  .monument-card:hover::after { opacity: 1; }
+  .monument-img {
+    width: 100%; height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s;
+    filter: brightness(0.8);
+  }
+  .monument-card:hover .monument-img { transform: scale(1.05); filter: brightness(1); }
+  .monument-body { padding: 30px; }
+  .monument-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    color: var(--bleu-azur);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+  .monument-body h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--or);
+    margin-bottom: 12px;
+  }
+  .monument-body p { font-size: 0.88rem; color: rgba(240,238,232,0.75); line-height: 1.8; }
+  .monument-tag {
+    display: inline-block;
+    margin-top: 18px;
+    background: rgba(72,202,228,0.15);
+    color: var(--bleu-azur);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(72,202,228,0.3);
+  }
+
+  /* CARTE INTERACTIVE */
+  #carte {
+    padding: 120px 50px;
+    background: linear-gradient(180deg, #050e22, #081228);
+  }
+  .carte-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(26,58,143,0.15);
+    border: 1px solid rgba(72,202,228,0.2);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  .carte-wrap iframe {
+    width: 100%; height: 500px;
+    border: none;
+    filter: hue-rotate(180deg) invert(0.85) saturate(1.5);
+    opacity: 0.9;
+  }
+
+  /* GASTRONOMIE */
+  #gastronomie {
+    padding: 120px 50px;
+    background: var(--bleu-nuit);
+  }
+  .gastro-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+  .gastro-card {
+    background: linear-gradient(160deg, rgba(26,58,143,0.25), rgba(10,15,46,0.7));
+    border: 1px solid rgba(72,202,228,0.15);
+    border-radius: 18px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .gastro-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bleu-azur), var(--or));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .gastro-card:hover { transform: translateY(-8px); box-shadow: 0 15px 50px rgba(72,202,228,0.15); border-color: rgba(72,202,228,0.4); }
+  .gastro-card:hover::before { transform: scaleX(1); }
+  .gastro-emoji { font-size: 3rem; margin-bottom: 15px; display: block; }
+  .gastro-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 0.95rem; color: var(--or); margin-bottom: 10px; }
+  .gastro-card p { font-size: 0.82rem; color: rgba(240,238,232,0.7); line-height: 1.7; }
+
+  /* AMIS SECTION */
+  #amis {
+    padding: 120px 50px;
+    background: linear-gradient(180deg, #050e22 0%, rgba(26,58,143,0.2) 50%, #050e22 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .amis-bg-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(72,202,228,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .amis-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  .ami-card {
+    background: linear-gradient(135deg, rgba(26,58,143,0.4), rgba(10,15,46,0.8));
+    border: 1px solid rgba(72,202,228,0.3);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .ami-card::before {
+    content: attr(data-name);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(72,202,228,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: 5px;
+  }
+  .ami-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    border-color: var(--or);
+    box-shadow: 0 20px 60px rgba(244,197,66,0.2);
+  }
+  .ami-card:nth-child(2n):hover { rotate: 1deg; }
+  .ami-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+  .ami-card:nth-child(1) .ami-name { color: var(--bleu-azur); text-shadow: 0 0 30px rgba(72,202,228,0.6); }
+  .ami-card:nth-child(2) .ami-name { color: var(--or); text-shadow: 0 0 30px rgba(244,197,66,0.6); }
+  .ami-card:nth-child(3) .ami-name { color: var(--turquoise); text-shadow: 0 0 30px rgba(6,214,160,0.6); }
+  .ami-card:nth-child(4) .ami-name { color: #ff6b9d; text-shadow: 0 0 30px rgba(255,107,157,0.6); }
+  .ami-desc { font-size: 0.85rem; color: rgba(240,238,232,0.6); margin-top: 12px; letter-spacing: 1px; position: relative; z-index: 1; }
+  .ami-star { font-size: 1.8rem; margin-bottom: 10px; position: relative; z-index: 1; }
+  .ami-slogan {
+    margin-top: 15px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(240,238,232,0.5);
+    position: relative; z-index: 1;
+  }
+
+  /* PANORAMA STRIP */
+  .panorama-strip {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+  }
+  .panorama-strip img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) saturate(1.2);
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .panorama-strip:hover img { transform: scale(1); }
+  .panorama-strip .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,15,46,0.8) 0%, transparent 40%, transparent 60%, rgba(10,15,46,0.8) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .panorama-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    text-align: center;
+    color: var(--blanc);
+    text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+    max-width: 700px;
+    padding: 0 40px;
+  }
+  .panorama-quote span { color: var(--or); }
+
+  /* FOOTER */
+  footer {
+    background: #030914;
+    border-top: 1px solid rgba(72,202,228,0.15);
+    padding: 60px 50px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+  .footer-brand .logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.6rem;
+    color: var(--or);
+    text-shadow: 0 0 20px rgba(244,197,66,0.4);
+  }
+  .footer-brand p { margin-top: 15px; color: rgba(240,238,232,0.5); font-size: 0.9rem; line-height: 1.8; }
+  .footer-col h4 { font-family: 'Cinzel Decorative', serif; color: var(--bleu-azur); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(240,238,232,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--bleu-azur); }
+  .footer-bottom {
+    border-top: 1px solid rgba(72,202,228,0.1);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { color: rgba(240,238,232,0.3); font-size: 0.78rem; }
+  .footer-friends { display: flex; gap: 15px; }
+  .footer-friends span {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.8rem;
+    color: rgba(72,202,228,0.4);
+    transition: color 0.3s;
+    cursor: default;
+  }
+  .footer-friends span:hover { color: var(--or); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bleu-azur), var(--or), var(--turquoise));
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  /* BACK TO TOP */
+  .back-top {
+    position: fixed;
+    bottom: 40px; right: 40px;
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--bleu-roi), var(--bleu-azur));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(72,202,228,0.4);
+    transition: all 0.3s;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .back-top.visible { opacity: 1; transform: translateY(0); }
+  .back-top:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(72,202,228,0.6); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 12px; box-shadow: 0 0 80px rgba(72,202,228,0.3); }
+  .lightbox-close {
+    position: absolute; top: 30px; right: 40px;
+    font-size: 2rem; color: white; cursor: pointer;
+    font-family: 'Cinzel Decorative', serif;
+    transition: color 0.3s;
+  }
+  .lightbox-close:hover { color: var(--or); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 15px 25px; }
+    .nav-links { display: none; }
+    .histoire-grid, .amis-grid { grid-template-columns: 1fr; }
+    .monuments-grid, .gastro-grid { grid-template-columns: 1fr 1fr; }
+    .footer-content { grid-template-columns: 1fr; gap: 30px; }
+    .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .galerie-item:first-child { grid-row: auto; }
+    #histoire, #galerie, #monuments, #gastronomie, #amis, #carte { padding: 80px 25px; }
+  }
+  @media (max-width: 600px) {
+    .monuments-grid, .gastro-grid, .galerie-grid { grid-template-columns: 1fr; }
+    .amis-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- WATERMARK BACKGROUND -->
+<div class="watermark-bg" id="watermarkBg"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Limis <span>Marmotte</span></div>
+  <ul class="nav-links">
+    <li><a href="#histoire">Histoire</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#monuments">Monuments</a></li>
+    <li><a href="#gastronomie">Gastronomie</a></li>
+    <li><a href="#carte">Carte</a></li>
+    <li><a href="#amis">La Bande</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Toledo_composite_%28cropped%29.jpg/1280px-Toledo_composite_%28cropped%29.jpg" alt="Tolède panorama">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Ciudad Imperial ✦ Patrimoine Mondial UNESCO ✦</div>
+    <h1 class="hero-title">TO<span class="gold">LÈ</span>DE</h1>
+    <p class="hero-sub">La Ville des Trois Cultures — Espagne Éternelle</p>
+    <div class="hero-friends">
+      <span class="friend-badge">👑 Limis</span>
+      <span class="friend-badge">🌟 Hedhoud</span>
+      <span class="friend-badge">🎯 La Veine</span>
+      <span class="friend-badge">🦫 Marmotte</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>DÉCOUVRIR</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+  <div class="section-header">
+    <span class="section-tag">★ Depuis 192 av. J.C. ★</span>
+    <h2 class="section-title">L'<span class="accent">Histoire</span> Millénaire</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="histoire-grid">
+    <div class="histoire-text">
+      <p>Tolède, ancienne <strong>capitale impériale d'Espagne</strong>, trône sur un promontoire rocheux enveloppé par les eaux du Tage. Fondée par les Romains sous le nom de <strong>Toletum</strong>, cette cité légendaire a traversé les âges en gardant ses secrets.</p>
+      <p>Carrefour unique où <strong>chrétiens, musulmans et juifs</strong> vécurent en harmonie pendant des siècles, Tolède incarne la <strong>convivencia</strong> — cet art de vivre ensemble qui fit de la ville un phare intellectuel au Moyen Âge.</p>
+      <p>Ses ruelles pavées, ses murailles arabes et ses cathédrales gothiques racontent une histoire que <strong>nul autre endroit au monde</strong> ne peut égaler. El Greco y vécut et y mourut, immortalisant ses toits en peintures vibrantes.</p>
+      <div class="histoire-stats">
+        <div class="stat-box"><div class="stat-num">2216</div><div class="stat-label">Ans d'histoire</div></div>
+        <div class="stat-box"><div class="stat-num">UNESCO</div><div class="stat-label">Depuis 1986</div></div>
+        <div class="stat-box"><div class="stat-num">83 000</div><div class="stat-label">Habitants</div></div>
+        <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Cultures unies</div></div>
+      </div>
+    </div>
+    <div class="histoire-image-wrap">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Toledo%2C_General_view.jpg/1280px-Toledo%2C_General_view.jpg" alt="Vue générale de Tolède" style="cursor:pointer" onclick="openLightbox(this.src)">
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="section-header">
+    <span class="section-tag">★ Paysages Époustouflants ★</span>
+    <h2 class="section-title">La <span class="accent">Galerie</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="galerie-grid">
+    <div class="galerie-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Toledo_composite_%28cropped%29.jpg/1280px-Toledo_composite_%28cropped%29.jpg')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Toledo_composite_%28cropped%29.jpg/1280px-Toledo_composite_%28cropped%29.jpg" alt="Toledo panoramique">
+      <div class="galerie-overlay"><h3>Panorama Légendaire</h3><p>La silhouette de Tolède au coucher du soleil</p></div>
+    </div>
+    <div class="galerie-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Toledo_catedral_fachada_principales.jpg/800px-Toledo_catedral_fachada_principales.jpg')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Toledo_catedral_fachada_principales.jpg/800px-Toledo_catedral_fachada_principales.jpg" alt="Cathédrale">
+      <div class="galerie-overlay"><h3>Cathédrale Primatiale</h3><p>Chef-d'œuvre du gothique espagnol</p></div>
+    </div>
+    <div class="galerie-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Toledo_Synagogue_of_Santa_Maria_la_Blanca_0730.jpg/1024px-Toledo_Synagogue_of_Santa_Maria_la_Blanca_0730.jpg')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Toledo_Synagogue_of_Santa_Maria_la_Blanca_0730.jpg/1024px-Toledo_Synagogue_of_Santa_Maria_la_Blanca_0730.jpg" alt="Synagogue Santa Maria la Blanca">
+      <div class="galerie-overlay"><h3>Santa María la Blanca</h3><p>Joyau de l'architecture mudéjar</p></div>
+    </div>
+    <div class="galerie-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Puente_de_San_Martin%2C_Toledo%2C_Spain.jpg/1280px-Puente_de_San_Martin%2C_Toledo%2C_Spain.jpg')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Puente_de_San_Martin%2C_Toledo%2C_Spain.jpg/1280px-Puente_de_San_Martin%2C_Toledo%2C_Spain.jpg" alt="Pont San Martin">
+      <div class="galerie-overlay"><h3>Pont San Martín</h3><p>L'arche médiévale sur le Tage</p></div>
+    </div>
+    <div class="galerie-item" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Alcazar_of_Toledo_02.jpg/1280px-Alcazar_of_Toledo_02.jpg')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Alcazar_of_Toledo_02.jpg/1280px-Alcazar_of_Toledo_02.jpg" alt="Alcazar">
+      <div class="galerie-overlay"><h3>L'Alcázar</h3><p>La forteresse qui domine la ville</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PANORAMA STRIP -->
+<div class="panorama-strip">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Toledo_vista_general_2.jpg/1280px-Toledo_vista_general_2.jpg" alt="Toledo nuit">
+  <div class="overlay">
+    <p class="panorama-quote">"Tolède est une ville <span>enclavée dans le temps</span>, où chaque pierre raconte mille ans d'histoire partagée"</p>
+  </div>
+</div>
+
+<!-- MONUMENTS -->
+<section id="monuments">
+  <div class="section-header">
+    <span class="section-tag">★ Incontournables ★</span>
+    <h2 class="section-title">Les <span class="accent">Monuments</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="monuments-grid">
+    <div class="monument-card">
+      <img class="monument-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Toledo_catedral_fachada_principales.jpg/800px-Toledo_catedral_fachada_principales.jpg" alt="Cathédrale" onclick="openLightbox(this.src)" style="cursor:pointer">
+      <div class="monument-body">
+        <div class="monument-num">01 — CATHÉDRALE</div>
+        <h3>Cathédrale Primatiale</h3>
+        <p>Construite entre 1226 et 1493, cette cathédrale gothique est l'une des plus impressionnantes d'Espagne. Elle abrite des œuvres du Greco et de Goya dans ses trésors.</p>
+        <span class="monument-tag">★ Gothique</span>
+      </div>
+    </div>
+    <div class="monument-card">
+      <img class="monument-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Alcazar_of_Toledo_02.jpg/1280px-Alcazar_of_Toledo_02.jpg" alt="Alcazar" onclick="openLightbox(this.src)" style="cursor:pointer">
+      <div class="monument-body">
+        <div class="monument-num">02 — FORTERESSE</div>
+        <h3>L'Alcázar de Tolède</h3>
+        <p>Symbole imposant de la ville, ce palais fortifié au sommet du promontoire rocheux fut résidence royale et théâtre de batailles légendaires pendant la Reconquista.</p>
+        <span class="monument-tag">★ Militaire</span>
+      </div>
+    </div>
+    <div class="monument-card">
+      <img class="monument-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Toledo_Synagogue_of_Santa_Maria_la_Blanca_0730.jpg/1024px-Toledo_Synagogue_of_Santa_Maria_la_Blanca_0730.jpg" alt="Synagogue" onclick="openLightbox(this.src)" style="cursor:pointer">
+      <div class="monument-body">
+        <div class="monument-num">03 — SYNAGOGUE</div>
+        <h3>Santa María la Blanca</h3>
+        <p>Construite au XIIe siècle, cette ancienne synagogue aux arcs en fer à cheval témoigne du passé juif florissant de Tolède. Un chef-d'œuvre du style mudéjar unique au monde.</p>
+        <span class="monument-tag">★ Mudéjar</span>
+      </div>
+    </div>
+    <div class="monument-card">
+      <img class="monument-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Puente_de_San_Martin%2C_Toledo%2C_Spain.jpg/1280px-Puente_de_San_Martin%2C_Toledo%2C_Spain.jpg" alt="Pont" onclick="openLightbox(this.src)" style="cursor:pointer">
+      <div class="monument-body">
+        <div class="monument-num">04 — PONT</div>
+        <h3>Pont San Martín</h3>
+        <p>Ce pont médiéval du XIVe siècle enjambe le Tage avec grâce. Ses cinq arches gothiques et ses deux tours défensives en font l'une des plus belles entrées médiévales d'Europe.</p>
+        <span class="monument-tag">★ Médiéval</span>
+      </div>
+    </div>
+    <div class="monument-card">
+      <img class="monument-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Puerta_de_Bisagra_toledo_1.jpg/800px-Puerta_de_Bisagra_toledo_1.jpg" alt="Puerta de Bisagra" onclick="openLightbox(this.src)" style="cursor:pointer">
+      <div class="monument-body">
+        <div class="monument-num">05 — PORTE</div>
+        <h3>Puerta de Bisagra</h3>
+        <p>Cette majestueuse porte de la ville, reconstruite au XVIe siècle par Alonso de Covarrubias, est ornée du blason impérial de Charles Quint. Elle symbolise l'entrée dans la cité hors du temps.</p>
+        <span class="monument-tag">★ Renaissance</span>
+      </div>
+    </div>
+    <div class="monument-card">
+      <img class="monument-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Toledo_-_Mezquita_del_Cristo_de_la_Luz_-_20110916.jpg/800px-Toledo_-_Mezquita_del_Cristo_de_la_Luz_-_20110916.jpg" alt="Mezquita" onclick="openLightbox(this.src)" style="cursor:pointer">
+      <div class="monument-body">
+        <div class="monument-num">06 — MOSQUÉE</div>
+        <h3>Mezquita del Cristo de la Luz</h3>
+        <p>L'une des rares mosquées du Xe siècle encore debout en Espagne. Ses neuf coupoles nervurées en briques rouges sont un témoignage exceptionnel de l'architecture califale de Cordoue.</p>
+        <span class="monument-tag">★ Islamique</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section id="carte">
+  <div class="section-header">
+    <span class="section-tag">★ Se Repérer ★</span>
+    <h2 class="section-title">La <span class="accent">Carte</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="carte-wrap">
+    <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-4.050,39.840,-3.890,39.890&layer=mapnik&marker=39.860,-3.980" title="Carte de Tolède"></iframe>
+  </div>
+</section>
+
+<!-- GASTRONOMIE -->
+<section id="gastronomie">
+  <div class="section-header">
+    <span class="section-tag">★ Saveurs Impériales ★</span>
+    <h2 class="section-title">La <span class="accent">Gastronomie</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gastro-grid">
+    <div class="gastro-card">
+      <span class="gastro-emoji">🍖</span>
+      <h3>Carcamusas</h3>
+      <p>Ragoût de porc aux légumes et petits pois, plat emblématique des tavernes tolédiennes depuis des siècles.</p>
+    </div>
+    <div class="gastro-card">
+      <span class="gastro-emoji">🍬</span>
+      <h3>Mazapán</h3>
+      <p>Le massepain de Tolède est une institution mondiale. Ces pâtisseries aux amandes et au sucre font la fierté de la ville depuis le Moyen Âge.</p>
+    </div>
+    <div class="gastro-card">
+      <span class="gastro-emoji">🫒</span>
+      <h3>Perdiz Estofada</h3>
+      <p>Perdrix en sauce à la manière tolédienne, mijotée avec oignons, vin blanc et laurier. Un plat de chasse royal.</p>
+    </div>
+    <div class="gastro-card">
+      <span class="gastro-emoji">🍷</span>
+      <h3>Vins de Castille</h3>
+      <p>Les vignobles de La Mancha entourent Tolède, produisant des vins rouges puissants qui accompagnent parfaitement la cuisine locale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PANORAMA STRIP 2 -->
+<div class="panorama-strip">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Toledo%2C_General_view.jpg/1280px-Toledo%2C_General_view.jpg" alt="Toledo vue">
+  <div class="overlay">
+    <p class="panorama-quote">Pour <span>Limis, Hedhoud, La Veine et Marmotte</span> — la ville impériale vous attend ✦</p>
+  </div>
+</div>
+
+<!-- AMIS -->
+<section id="amis">
+  <div class="amis-bg-glow"></div>
+  <div class="section-header">
+    <span class="section-tag">★ Les Légendes ★</span>
+    <h2 class="section-title">La <span class="accent">Bande</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="amis-grid">
+    <div class="ami-card" data-name="LIMIS">
+      <div class="ami-star">⚡</div>
+      <div class="ami-name">Limis</div>
+      <div class="ami-desc">L'âme du groupe</div>
+      <div class="ami-slogan">"Comme Tolède, indestructible et unique"</div>
+    </div>
+    <div class="ami-card" data-name="HEDHOUD">
+      <div class="ami-star">🌟</div>
+      <div class="ami-name">Hedhoud</div>
+      <div class="ami-desc">La sagesse incarnée</div>
+      <div class="ami-slogan">"Porteur de légendes comme les murs de l'Alcázar"</div>
+    </div>
+    <div class="ami-card" data-name="LA VEINE">
+      <div class="ami-star">🎯</div>
+      <div class="ami-name">La Veine</div>
+      <div class="ami-desc">Le chanceux légendaire</div>
+      <div class="ami-slogan">"La fortune sourit aux audacieux — lui toujours"</div>
+    </div>
+    <div class="ami-card" data-name="MARMOTTE">
+      <div class="ami-star">🦫</div>
+      <div class="ami-name">Marmotte</div>
+      <div class="ami-desc">Le calme de la montagne</div>
+      <div class="ami-slogan">"Douce comme les collines qui entourent Tolède"</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="logo">Limis Marmotte</div>
+      <p>Un hommage à Tolède, la Ville Impériale, et à la bande légendaire — Limis, Hedhoud, La Veine et Marmotte. Que vos aventures soient aussi épiques que celles de cette cité millénaire.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explorer</h4>
+      <ul>
+        <li><a href="#histoire">L'Histoire</a></li>
+        <li><a href="#galerie">La Galerie</a></li>
+        <li><a href="#monuments">Les Monuments</a></li>
+        <li><a href="#gastronomie">Gastronomie</a></li>
+        <li><a href="#carte">La Carte</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>La Bande</h4>
+      <ul>
+        <li><a href="#amis">Limis</a></li>
+        <li><a href="#amis">Hedhoud</a></li>
+        <li><a href="#amis">La Veine</a></li>
+        <li><a href="#amis">Marmotte</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>✦ Tolède — Ciudad Imperial — Patrimoine UNESCO ✦</p>
+    <div class="footer-friends">
+      <span>Limis</span><span>•</span>
+      <span>Hedhoud</span><span>•</span>
+      <span>La Veine</span><span>•</span>
+      <span>Marmotte</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#hero" class="back-top" id="backTop">↑</a>
+
+<script>
+  // WATERMARK GENERATION
+  const words = ['LIMIS', 'HEDHOUD', 'LA VEINE', 'MARMOTTE', 'LIMIS', 'TOLEDO', 'MARMOTTE', 'HEDHOUD'];
+  const bg = document.getElementById('watermarkBg');
+  for(let i = 0; i < 200; i++) {
+    const span = document.createElement('span');
+    span.textContent = words[i % words.length];
+    bg.appendChild(span);
+  }
+
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const dot = document.getElementById('cursorDot');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx+'px'; dot.style.top = my+'px'; });
+  function animateCursor() {
+    cx += (mx - cx) * 0.12;
+    cy += (my - cy) * 0.12;
+    cursor.style.left = cx+'px';
+    cursor.style.top = cy+'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // PROGRESS BAR
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    bar.style.width = pct + '%';
+    const btn = document.getElementById('backTop');
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  // PARTICLES
+  function createParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 2;
+    const colors = ['#48cae4','#f4c542','#06d6a0','#1a3a8f','#ff6b9d'];
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*5}s;`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 15000);
+  }
+  setInterval(createParticle, 600);
+
+  // LIGHTBOX
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if(e.target === document.getElementById('lightbox')) closeLightbox();
+  });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox(); });
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.monument-card, .gastro-card, .ami-card, .stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
